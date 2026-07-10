@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy — Magic Album</title>
+<link rel="icon" href="assets/icon.png" />
+<style>
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+    max-width:760px;margin:0 auto;padding:34px 20px;color:#3b3560;line-height:1.85;
+    background:linear-gradient(160deg,#FFE7F0 0%,#F1EAFF 50%,#E6EEFF 100%);background-attachment:fixed;
+  }
+  .card{background:#fff;border-radius:20px;padding:32px;box-shadow:0 12px 34px rgba(123,108,255,.16)}
+  h1{font-size:27px;margin-bottom:6px;color:#5B4B8A}
+  h2{font-size:18px;margin-top:32px;border-bottom:1px solid #eee;padding-bottom:6px;color:#5B4B8A}
+  p,li{font-size:15px;color:#4a4470}
+  .updated{color:#8A7FB0;font-size:13px;margin-bottom:26px}
+  a{color:#7B6CFF;text-decoration:none}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .home{font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+  .home img{width:26px;height:26px;border-radius:7px}
+  .spacer{flex:1}
+  .langtoggle{display:flex;border:1px solid rgba(91,75,138,.15);border-radius:999px;overflow:hidden;background:#fff}
+  .langtoggle button{background:transparent;color:#8A7FB0;border:0;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer}
+  .langtoggle button.active{background:linear-gradient(120deg,#FF7BA9,#B57BFF,#6FB6FF);color:#fff}
+  .lang-ja{display:none}
+  body.ja .lang-en{display:none}
+  body.ja .lang-ja{display:initial}
+  body.ja .lang-ja.block{display:block}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <a class="home" href="index.html"><img src="assets/icon.png" alt="" />← Magic Album</a>
+    <div class="spacer"></div>
+    <div class="langtoggle">
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+      <button id="btn-ja" onclick="setLang('ja')">日本語</button>
+    </div>
+  </div>
+
+  <h1><span class="lang-en">Privacy Policy</span><span class="lang-ja">プライバシーポリシー</span></h1>
+  <p class="updated"><span class="lang-en">Last updated: July 10, 2026</span><span class="lang-ja">最終更新日：2026年7月10日</span></p>
+
+  <p>
+    <span class="lang-en">Magic Album (the “App”) is an iOS app provided by Hideto Akiyoshi (the “Developer”). This policy explains how the App handles your information. In short: the App works entirely on your device and does not upload your photos.</span>
+    <span class="lang-ja">Magic Album（以下「本アプリ」）は、秋吉秀信（以下「開発者」）が提供するiOSアプリです。本ポリシーでは、本アプリが情報をどのように取り扱うかを説明します。要点として、本アプリはすべての処理を端末内で行い、写真を外部に送信しません。</span>
+  </p>
+
+  <h2><span class="lang-en">1. Information we handle</span><span class="lang-ja">1. 取り扱う情報</span></h2>
+  <ul>
+    <li>
+      <span class="lang-en"><strong>Photos</strong>: images you choose from your library, used to cut out subjects and compose your album. All image analysis and processing runs <strong>only on your device</strong> using frameworks bundled with the App. Your photos are never sent to any external server or third‑party AI service.</span>
+      <span class="lang-ja"><strong>写真</strong>：被写体の切り抜きやアルバム作成のためにユーザーが選択した画像。すべての画像解析・処理は、アプリに同梱された機能を用いて<strong>ユーザーの端末上でのみ</strong>実行されます。写真が外部サーバーや第三者のAIサービスへ送信されることは一切ありません。</span>
+    </li>
+    <li>
+      <span class="lang-en"><strong>Saved output</strong>: when you export, the finished image or video is saved to your Photos library with your permission. It is not sent anywhere else.</span>
+      <span class="lang-ja"><strong>書き出した作品</strong>：書き出し時に、完成した画像・動画をユーザーの許可のもとで写真ライブラリに保存します。他の場所へ送信されることはありません。</span>
+    </li>
+    <li>
+      <span class="lang-en"><strong>App data & settings</strong>: your albums, stickers and favorites are stored only on your device. Nothing is transmitted.</span>
+      <span class="lang-ja"><strong>アプリのデータ・設定</strong>：作成したアルバム・ステッカー・お気に入りは、端末内にのみ保存されます。外部には送信されません。</span>
+    </li>
+  </ul>
+
+  <h2><span class="lang-en">2. On-device processing (no face recognition)</span><span class="lang-ja">2. 端末内処理（顔認識は行いません）</span></h2>
+  <p>
+    <span class="lang-en">The App uses Apple's Vision framework on-device to detect the outline of subjects (people, pets, objects) so it can cut them out, and to roughly classify a cutout to suggest a motion. The App does <strong>not</strong> perform face recognition or identification, and does not create or collect any faceprints, facial feature templates or other biometric data. This processing happens entirely on your device; the results exist only transiently in memory and are discarded after use.</span>
+    <span class="lang-ja">本アプリは、AppleのVisionフレームワークを用いて端末内で被写体（人・ペット・小物)の輪郭を検出して切り抜き、また動きの提案のために切り抜きを大まかに分類します。本アプリは顔認識・個人識別を<strong>行わず</strong>、顔の特徴量・顔認証テンプレート・その他の生体情報を一切作成・収集しません。これらの処理はすべて端末内で完結し、結果はメモリ上で一時的に使用されるのみで、処理後に破棄されます。</span>
+  </p>
+
+  <h2><span class="lang-en">3. How we use information</span><span class="lang-ja">3. 情報の利用目的</span></h2>
+  <ul>
+    <li><span class="lang-en">Cutting out subjects and composing your album (all on-device)</span><span class="lang-ja">被写体の切り抜きとアルバム作成（すべて端末内)</span></li>
+    <li><span class="lang-en">Saving your finished image or video to your library</span><span class="lang-ja">完成した画像・動画のライブラリへの保存</span></li>
+    <li><span class="lang-en">Remembering your albums, stickers and favorites on the device</span><span class="lang-ja">端末内でのアルバム・ステッカー・お気に入りの保持</span></li>
+  </ul>
+
+  <h2><span class="lang-en">4. Third parties</span><span class="lang-ja">4. 第三者への提供</span></h2>
+  <p>
+    <span class="lang-en">The Developer does not sell or share your personal information, except as required by law. The App does not embed analytics or advertising SDKs, and does not send your images or any derived data to third-party AI services or cloud APIs. Apple Inc. provides the App Store for distribution but does not receive your photos through the App. See Apple's <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+    <span class="lang-ja">開発者は、法令に基づく場合を除き、ユーザーの個人情報を販売・共有しません。本アプリは解析・広告のSDKを組み込んでおらず、ユーザーの画像やそこから得られたデータを第三者のAIサービスやクラウドAPIへ送信することもありません。Apple Inc. は配信のためのApp Storeを提供しますが、本アプリを通じてユーザーの写真を受け取ることはありません。Appleの<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>もご参照ください。</span>
+  </p>
+
+  <h2><span class="lang-en">5. Data storage & security</span><span class="lang-ja">5. データの保存・セキュリティ</span></h2>
+  <p>
+    <span class="lang-en">Photos processed by the App are not transmitted off the device. All processing completes on-device, and no biometric or personal image data is stored or sent.</span>
+    <span class="lang-ja">本アプリが処理する写真は端末外に送信されません。すべての処理は端末内で完結し、生体情報や個人を特定できる画像データが保存・送信されることはありません。</span>
+  </p>
+
+  <h2><span class="lang-en">6. Children's privacy</span><span class="lang-ja">6. お子様のプライバシー</span></h2>
+  <p>
+    <span class="lang-en">The App is not directed to children under 13, and we do not knowingly collect personal information from children under 13.</span>
+    <span class="lang-ja">本アプリは13歳未満のお子様を対象としておらず、13歳未満の方の個人情報を意図的に収集することはありません。</span>
+  </p>
+
+  <h2><span class="lang-en">7. Changes to this policy</span><span class="lang-ja">7. ポリシーの変更</span></h2>
+  <p>
+    <span class="lang-en">We may update this policy from time to time. Significant changes will be noted with app updates.</span>
+    <span class="lang-ja">本ポリシーは必要に応じて更新することがあります。重要な変更がある場合はアプリのアップデート時にお知らせします。</span>
+  </p>
+
+  <h2><span class="lang-en">8. Contact</span><span class="lang-ja">8. お問い合わせ</span></h2>
+  <p>
+    <span class="lang-en">For privacy questions, contact us:</span>
+    <span class="lang-ja">プライバシーに関するご質問は、下記までお問い合わせください。</span>
+    <br /><a href="mailto:hideto0926@gmail.com">hideto0926@gmail.com</a> ·
+    <a href="https://hideto0926.github.io/" target="_blank" rel="noopener">https://hideto0926.github.io/</a>
+  </p>
+</div>
+
+<script>
+  function setLang(l){
+    document.body.classList.toggle('ja', l==='ja');
+    document.documentElement.lang = l;
+    document.getElementById('btn-en').classList.toggle('active', l==='en');
+    document.getElementById('btn-ja').classList.toggle('active', l==='ja');
+    try{ localStorage.setItem('ma_lang', l); }catch(e){}
+  }
+  (function(){
+    var saved=null; try{ saved=localStorage.getItem('ma_lang'); }catch(e){}
+    var l = saved || ((navigator.language||'en').toLowerCase().startsWith('ja') ? 'ja' : 'en');
+    setLang(l);
+  })();
+</script>
+</body>
+</html>

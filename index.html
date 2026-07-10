@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Magic Album — Turn your photos into cute memory art</title>
+<meta name="description" content="Cut subjects out of your photos with cute white outlines, arrange them on a canvas, add backgrounds, bubble text and stamps — then export a still, GIF, MP4 or Live Photo. 100% on-device." />
+<link rel="icon" href="assets/icon.png" />
+<meta property="og:title" content="Magic Album — Turn your photos into cute memory art" />
+<meta property="og:description" content="Auto-cutout stickers with white outlines, backgrounds, bubble text, stamps, and animated exports (GIF / MP4 / Live Photo). All on-device." />
+<meta property="og:image" content="assets/icon.png" />
+<meta property="og:type" content="website" />
+<meta name="theme-color" content="#FFE0EC" />
+<style>
+  :root{
+    --text:#5B4B8A;
+    --muted:#8A7FB0;
+    --pink:#FF7BA9;
+    --purple:#7B6CFF;
+    --card:#ffffff;
+    --border:rgba(91,75,138,.12);
+    --grad:linear-gradient(120deg,#FF7BA9,#B57BFF,#6FB6FF);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Hiragino Sans","Noto Sans JP",sans-serif;
+    color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+    background:linear-gradient(160deg,#FFE7F0 0%,#F1EAFF 45%,#E6EEFF 100%);
+    background-attachment:fixed;
+  }
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .lang-ja{display:none}
+  body.ja .lang-en{display:none}
+  body.ja .lang-ja{display:initial}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(255,255,255,.55);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;gap:14px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+  .brand img{width:34px;height:34px;border-radius:9px}
+  .nav .spacer{flex:1}
+  .nav a.link{color:var(--muted);text-decoration:none;font-size:14px;font-weight:700}
+  .nav a.link:hover{color:var(--text)}
+  .nav a.priv{border:1px solid var(--border);padding:7px 14px;border-radius:999px;color:var(--text);background:#fff}
+  .nav a.priv:hover{border-color:var(--pink);background:rgba(255,123,169,.12)}
+  .langtoggle{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:#fff}
+  .langtoggle button{background:transparent;color:var(--muted);border:0;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer}
+  .langtoggle button.active{background:var(--grad);color:#fff}
+
+  /* hero */
+  .hero{padding:70px 0 20px;text-align:center}
+  .hero img.appicon{width:104px;height:104px;border-radius:24px;box-shadow:0 18px 46px rgba(123,108,255,.35);margin-bottom:22px}
+  .hero h1{font-size:clamp(32px,6vw,60px);line-height:1.1;font-weight:900;letter-spacing:-.5px}
+  .hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p.sub{color:var(--muted);font-size:clamp(16px,2.4vw,20px);max-width:660px;margin:18px auto 0}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .appstore{display:inline-flex;align-items:center;gap:10px;background:#111;color:#fff;text-decoration:none;padding:12px 20px;border-radius:14px;font-weight:700;transition:transform .15s}
+  .appstore:hover{transform:translateY(-2px)}
+  .appstore svg{width:24px;height:24px}
+  .appstore small{display:block;font-size:10px;font-weight:600;opacity:.75;line-height:1}
+  .appstore b{font-size:18px;line-height:1.15}
+  .ghost{display:inline-flex;align-items:center;padding:12px 20px;border-radius:14px;border:1px solid var(--border);background:#fff;color:var(--text);text-decoration:none;font-weight:800;transition:.15s}
+  .ghost:hover{border-color:var(--pink);background:rgba(255,123,169,.10)}
+  .note{margin-top:16px;color:var(--muted);font-size:13px}
+
+  /* showcase strip */
+  .fxwrap{margin:44px 0 6px}
+  .fxgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .fxitem{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--border);box-shadow:0 18px 40px rgba(123,108,255,.20);background:#fff}
+  .fxitem img{width:100%;display:block;aspect-ratio:9/19.5;object-fit:cover;object-position:center}
+  @media(max-width:760px){.fxgrid{grid-template-columns:repeat(2,1fr)}}
+
+  /* feature rows */
+  section.features{padding:30px 0 6px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin:64px 0}
+  .row.rev .txt{order:2}
+  .row .shot{display:flex;justify-content:center;gap:16px}
+  .row .shot img{width:100%;max-width:300px;border-radius:26px;border:1px solid var(--border);box-shadow:0 24px 54px rgba(123,108,255,.28)}
+  .row .shot.duo img{max-width:210px}
+  .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;background:rgba(255,123,169,.16);color:#e0568f;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+  .row h2{font-size:clamp(23px,3.4vw,33px);line-height:1.2;font-weight:850;margin-bottom:12px}
+  .row p{color:var(--muted);font-size:16px}
+  .row ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:9px}
+  .row li{display:flex;gap:10px;color:var(--text);font-size:15px;font-weight:500}
+  .row li::before{content:"";flex:0 0 auto;width:20px;height:20px;border-radius:6px;background:var(--grad);margin-top:2px;
+    -webkit-mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='black' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/></svg>") center/16px no-repeat;
+    mask:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='black' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/></svg>") center/16px no-repeat}
+
+  /* power grid */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:44px 0}
+  .gcard{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;box-shadow:0 10px 26px rgba(123,108,255,.10)}
+  .gcard .ic{font-size:26px;margin-bottom:10px}
+  .gcard h3{font-size:17px;margin-bottom:6px}
+  .gcard p{color:var(--muted);font-size:14px}
+  .section-head{text-align:center;max-width:680px;margin:34px auto 0}
+  .section-head h2{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:-.3px}
+  .section-head p{color:var(--muted);margin-top:10px}
+
+  /* final cta */
+  .final{text-align:center;padding:66px 0 40px;margin-top:20px}
+  .final h2{font-size:clamp(26px,4vw,40px);font-weight:900;margin-bottom:10px}
+  .final p{color:var(--muted);margin-bottom:24px}
+
+  footer{border-top:1px solid var(--border);padding:32px 0;color:var(--muted);font-size:13px;background:rgba(255,255,255,.4)}
+  .foot{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+  footer a{color:var(--muted);text-decoration:none;font-weight:600}
+  footer a:hover{color:var(--text)}
+  .foot .spacer{flex:1}
+
+  @media(max-width:760px){
+    .row{grid-template-columns:1fr;gap:22px;margin:48px 0}
+    .row.rev .txt{order:0}
+    .nav a.link{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><img src="assets/icon.png" alt="Magic Album" /> Magic Album</div>
+    <div class="spacer"></div>
+    <a class="link" href="#features"><span class="lang-en">Features</span><span class="lang-ja">特長</span></a>
+    <a class="link priv" href="privacy.html"><span class="lang-en">Privacy</span><span class="lang-ja">プライバシー</span></a>
+    <div class="langtoggle">
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+      <button id="btn-ja" onclick="setLang('ja')">日本語</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero wrap">
+  <img class="appicon" src="assets/icon.png" alt="Magic Album icon" />
+  <h1>
+    <span class="lang-en">Turn your photos into <span class="grad">cute memory art</span>.</span>
+    <span class="lang-ja">写真を、<span class="grad">かわいい思い出アート</span>に。</span>
+  </h1>
+  <p class="sub">
+    <span class="lang-en">Magic Album cuts the subjects out of your photos with soft white outlines, then lets you arrange them on a canvas with backgrounds, bubble text and stamps — and export a still, GIF, MP4 or Live Photo.</span>
+    <span class="lang-ja">写真から被写体を自動で切り抜き、かわいい白フチのステッカーに。背景・吹き出し文字・スタンプを添えて1枚に配置し、静止画・GIF・MP4・Live Photo として書き出せます。</span>
+  </p>
+  <div class="cta">
+    <!-- TODO: replace href with the real App Store URL when live -->
+    <a class="appstore" href="#" rel="noopener">
+      <svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zM255.4 92.1c30.5-36.2 27.7-69.2 26.8-81.1-26.9 1.6-58 18.4-75.7 39.1-19.5 22.2-31 49.6-28.5 81 29.1 2.2 55.6-12.8 77.4-39z"/></svg>
+      <span><small class="lang-en">Coming soon on the</small><small class="lang-ja">近日公開</small><b>App Store</b></span>
+    </a>
+    <a class="ghost" href="#features"><span class="lang-en">See features ↓</span><span class="lang-ja">特長を見る ↓</span></a>
+  </div>
+  <p class="note">
+    <span class="lang-en">Free to start · 100% on-device · Your photos never leave your phone</span>
+    <span class="lang-ja">無料で始められます · すべて端末内で処理 · 写真が外部に送られることはありません</span>
+  </p>
+
+  <!-- SHOWCASE -->
+  <div class="fxwrap">
+    <div class="fxgrid">
+      <div class="fxitem"><img src="assets/IMG_0066.jpg" alt="Collage example" loading="lazy" /></div>
+      <div class="fxitem"><img src="assets/IMG_0067.jpg" alt="Collage example" loading="lazy" /></div>
+      <div class="fxitem"><img src="assets/IMG_0069.jpg" alt="Collage example" loading="lazy" /></div>
+      <div class="fxitem"><img src="assets/IMG_0071.jpg" alt="Collage example" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features wrap" id="features">
+
+  <!-- 1. Cutout -->
+  <div class="row">
+    <div class="txt">
+      <span class="tag"><span class="lang-en">Auto cutout</span><span class="lang-ja">自動切り抜き</span></span>
+      <h2><span class="lang-en">Subjects, cut out with cute white outlines</span><span class="lang-ja">被写体を、かわいい白フチで切り抜き</span></h2>
+      <p><span class="lang-en">Pick a few photos and Magic Album lifts the people, pets and objects out of the background automatically, adding a soft white sticker outline. Everything is arranged on your canvas, ready to move.</span>
+         <span class="lang-ja">写真を数枚選ぶだけで、人・ペット・小物などの被写体を自動で切り抜き、ふんわりした白フチのステッカーに。キャンバスに配置された状態で、すぐに動かせます。</span></p>
+      <ul>
+        <li><span class="lang-en">On-device subject detection (Apple Vision)</span><span class="lang-ja">端末内で被写体を検出（Apple Vision）</span></li>
+        <li><span class="lang-en">Drag, pinch, rotate — double-tap for motion</span><span class="lang-ja">ドラッグ・ピンチ・回転、ダブルタップで動きを設定</span></li>
+        <li><span class="lang-en">Also import a photo "as-is" as a photo card</span><span class="lang-ja">写真を「そのまま」フォトカードとして取り込みも</span></li>
+      </ul>
+    </div>
+    <div class="shot"><img src="assets/IMG_0066.jpg" alt="Cutout stickers on a canvas" loading="lazy" /></div>
+  </div>
+
+  <!-- 2. Backgrounds -->
+  <div class="row rev">
+    <div class="txt">
+      <span class="tag"><span class="lang-en">Backgrounds & size</span><span class="lang-ja">背景・サイズ</span></span>
+      <h2><span class="lang-en">The perfect backdrop, in any size</span><span class="lang-ja">ぴったりの背景を、好きなサイズで</span></h2>
+      <p><span class="lang-en">Choose a bundled illustration, a gradient, or your own album photo. Pick an output size for an iPhone wallpaper, social post or print — and fade the background whiter so your stickers pop.</span>
+         <span class="lang-ja">同梱のイラスト・グラデーション・アルバムの写真から背景を選択。iPhone壁紙・SNS・プリントなど出力サイズを選べて、コントラストを下げれば背景が白っぽくなり手前のステッカーが引き立ちます。</span></p>
+      <ul>
+        <li><span class="lang-en">Illustrated collection, gradients & photos</span><span class="lang-ja">イラスト集・グラデ・写真から選べる</span></li>
+        <li><span class="lang-en">iPhone wallpaper, square, L-print, postcard, A4</span><span class="lang-ja">iPhone壁紙・スクエア・L判・ハガキ・A4</span></li>
+        <li><span class="lang-en">Contrast slider to make stickers stand out</span><span class="lang-ja">コントラストで手前を目立たせる</span></li>
+      </ul>
+    </div>
+    <div class="shot"><img src="assets/IMG_0064.jpg" alt="Background and size picker" loading="lazy" /></div>
+  </div>
+
+  <!-- 3. Motion & export -->
+  <div class="row">
+    <div class="txt">
+      <span class="tag"><span class="lang-en">Motion & export</span><span class="lang-ja">動き・書き出し</span></span>
+      <h2><span class="lang-en">Make it move — GIF, MP4 or Live Photo</span><span class="lang-ja">動かして、GIF・MP4・Live Photoに</span></h2>
+      <p><span class="lang-en">Give each sticker a playful, flip-book motion — tilt, grow, or step in a direction. Preview it live, then export a still image, an animated GIF, an MP4 video, or an iPhone Live Photo.</span>
+         <span class="lang-ja">ステッカーごとにパラパラ漫画のような動き（傾き・拡大・移動)を設定。ライブでプレビューして、静止画・GIF・MP4・iPhoneのLive Photo として書き出せます。</span></p>
+      <ul>
+        <li><span class="lang-en">Combine effects; register a 2nd image to swap</span><span class="lang-ja">効果を組み合わせ、2枚目で表情切替も</span></li>
+        <li><span class="lang-en">Live motion preview before exporting</span><span class="lang-ja">書き出し前にライブでプレビュー</span></li>
+        <li><span class="lang-en">Export still (PNG) / GIF / MP4 / Live Photo</span><span class="lang-ja">静止画・GIF・MP4・Live Photo で出力</span></li>
+      </ul>
+    </div>
+    <div class="shot"><img src="assets/IMG_0065.jpg" alt="Motion effects menu" loading="lazy" /></div>
+  </div>
+
+  <!-- 4. Text & stamps -->
+  <div class="row rev">
+    <div class="txt">
+      <span class="tag"><span class="lang-en">Text & stamps</span><span class="lang-ja">文字・スタンプ</span></span>
+      <h2><span class="lang-en">Bubble text, handwriting & cute stamps</span><span class="lang-ja">吹き出し文字・手書き・かわいいスタンプ</span></h2>
+      <p><span class="lang-en">Add words in playful fonts with a white outline, wrapped in a rounded, oval or cloud speech bubble whose tail you can drag anywhere. Draw by hand, or drop in stamps from the built-in collection and your own favorites.</span>
+         <span class="lang-ja">かわいいフォント＋白フチの文字を、角丸・楕円・雲の吹き出しに。しっぽはドラッグで自由に動かせます。手書きもでき、同梱スタンプやお気に入りから選んで貼れます。</span></p>
+      <ul>
+        <li><span class="lang-en">Rounded / oval / cloud bubbles, draggable tail</span><span class="lang-ja">角丸・楕円・雲の吹き出し／しっぽ移動</span></li>
+        <li><span class="lang-en">Categorized stamps + searchable favorites</span><span class="lang-ja">カテゴリ別スタンプ＋検索できるお気に入り</span></li>
+        <li><span class="lang-en">Finger drawing & handwriting stickers</span><span class="lang-ja">指でお絵かき・手書きステッカー</span></li>
+      </ul>
+    </div>
+    <div class="shot duo">
+      <img src="assets/IMG_0070.jpg" alt="Stamp picker" loading="lazy" />
+      <img src="assets/IMG_0068.jpg" alt="Text editor" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- POWER GRID -->
+<section class="wrap">
+  <div class="section-head">
+    <h2><span class="lang-en">Everything to make it yours</span><span class="lang-ja">思いどおりに作れる機能</span></h2>
+    <p><span class="lang-en">Small touches that make every album feel personal.</span><span class="lang-ja">こだわりを詰め込める、うれしい機能がそろっています。</span></p>
+  </div>
+  <div class="grid">
+    <div class="gcard"><div class="ic">✂️</div>
+      <h3><span class="lang-en">Auto white outline</span><span class="lang-ja">白フチ自動付与</span></h3>
+      <p><span class="lang-en">Every cutout gets a cute, puffy white sticker border.</span><span class="lang-ja">切り抜きに、ぷっくり白フチをかわいく自動で。</span></p>
+    </div>
+    <div class="gcard"><div class="ic">🎬</div>
+      <h3><span class="lang-en">Flip-book motion</span><span class="lang-ja">パラパラ動き</span></h3>
+      <p><span class="lang-en">Tilt, grow, flip or step — each sticker moves in place.</span><span class="lang-ja">傾き・拡大・反転・移動をその場で。</span></p>
+    </div>
+    <div class="gcard"><div class="ic">💬</div>
+      <h3><span class="lang-en">Speech bubbles</span><span class="lang-ja">吹き出し</span></h3>
+      <p><span class="lang-en">Rounded, oval or cloud — drag the tail anywhere.</span><span class="lang-ja">角丸・楕円・雲。しっぽは自由に移動。</span></p>
+    </div>
+    <div class="gcard"><div class="ic">⭐</div>
+      <h3><span class="lang-en">Favorites & stamps</span><span class="lang-ja">お気に入り・スタンプ</span></h3>
+      <p><span class="lang-en">Save stickers to reuse, plus a categorized stamp library.</span><span class="lang-ja">ステッカーを保存して再利用、カテゴリ別スタンプも。</span></p>
+    </div>
+    <div class="gcard"><div class="ic">↩️</div>
+      <h3><span class="lang-en">Undo & resume</span><span class="lang-ja">やり直し・再開</span></h3>
+      <p><span class="lang-en">One-tap undo, and reopen a saved album any time.</span><span class="lang-ja">ワンタップUndo、保存したアルバムをいつでも再編集。</span></p>
+    </div>
+    <div class="gcard"><div class="ic">🔒</div>
+      <h3><span class="lang-en">100% on-device</span><span class="lang-ja">すべて端末内で完結</span></h3>
+      <p><span class="lang-en">Cutout and processing happen on your phone. Nothing is uploaded.</span><span class="lang-ja">切り抜きも処理も端末内。外部に送信されません。</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final wrap">
+  <h2><span class="lang-en">Make a memory worth keeping</span><span class="lang-ja">とっておきの思い出を、1枚に</span></h2>
+  <p><span class="lang-en">Arrange your favorite moments into one adorable, shareable album.</span><span class="lang-ja">お気に入りの瞬間を集めて、かわいい1枚のアルバムに。</span></p>
+  <div class="cta">
+    <a class="appstore" href="#" rel="noopener">
+      <svg viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zM255.4 92.1c30.5-36.2 27.7-69.2 26.8-81.1-26.9 1.6-58 18.4-75.7 39.1-19.5 22.2-31 49.6-28.5 81 29.1 2.2 55.6-12.8 77.4-39z"/></svg>
+      <span><small class="lang-en">Coming soon on the</small><small class="lang-ja">近日公開</small><b>App Store</b></span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="brand"><img src="assets/icon.png" alt="" style="width:26px;height:26px;border-radius:7px" /> Magic Album</div>
+    <div class="spacer"></div>
+    <a href="privacy.html"><span class="lang-en">Privacy Policy</span><span class="lang-ja">プライバシーポリシー</span></a>
+    <a href="https://hideto0926.github.io/" target="_blank" rel="noopener"><span class="lang-en">Developer</span><span class="lang-ja">開発者</span></a>
+    <a href="mailto:hideto0926@gmail.com"><span class="lang-en">Contact</span><span class="lang-ja">お問い合わせ</span></a>
+  </div>
+  <div class="wrap" style="margin-top:14px;opacity:.7">© Magic Album. All rights reserved.</div>
+</footer>
+
+<script>
+  function setLang(l){
+    document.body.classList.toggle('ja', l==='ja');
+    document.documentElement.lang = l;
+    document.getElementById('btn-en').classList.toggle('active', l==='en');
+    document.getElementById('btn-ja').classList.toggle('active', l==='ja');
+    try{ localStorage.setItem('ma_lang', l); }catch(e){}
+  }
+  (function(){
+    var saved=null; try{ saved=localStorage.getItem('ma_lang'); }catch(e){}
+    var l = saved || ((navigator.language||'en').toLowerCase().startsWith('ja') ? 'ja' : 'en');
+    setLang(l);
+  })();
+</script>
+</body>
+</html>
